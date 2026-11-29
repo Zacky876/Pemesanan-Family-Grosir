@@ -137,7 +137,7 @@
 
     @if (method_exists($daftar, 'hasPages') && $daftar->hasPages())
         <div class="catalog-pagination">
-            {{ $daftar->withQueryString()->links('pagination::default') }}
+            {{ $daftar->withQueryString()->links() }}
         </div>
     @endif
 

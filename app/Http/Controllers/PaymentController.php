@@ -4,28 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 
 class PaymentController extends Controller
 {
-    // Menampilkan instruksi pembayaran QRIS
-    public function show(Request $request, int $transaction)
-    {
-        $order = DB::table('transactions')
-            ->where('id', $transaction)
-            ->where('user_id', $request->user()->id)
-            ->first();
-
-        abort_unless($order, 404);
-
-        if ($order->payment_method !== 'qris') {
-            return redirect()
-                ->route('user.checkout.success', $order->id);
-        }
-
-        return view('user.payment.show', compact('order'));
-    }
-
     // Menyimpan bukti pembayaran QRIS
     public function uploadProof(Request $request, int $transaction)
     {
@@ -63,6 +44,14 @@ class PaymentController extends Controller
             ]);
         }
 
+        // Halaman success sudah menyembunyikan form setelah bukti terkirim,
+        // jadi tolak juga di server agar file lama tidak tertimpa.
+        if (!empty($order->payment_proof)) {
+            return back()->withErrors([
+                'payment_proof' => 'Bukti pembayaran sudah dikirim dan sedang menunggu verifikasi.',
+            ]);
+        }
+
         $path = $request->file('payment_proof')
             ->store('payment-proofs', 'local');
 
@@ -74,7 +63,7 @@ class PaymentController extends Controller
             ]);
 
         return redirect()
-            ->route('user.payment.show', $order->id)
+            ->route('user.checkout.success', $order->id)
             ->with('success', 'Bukti pembayaran berhasil dikirim. Silakan tunggu verifikasi admin atau kasir.');
     }
 }

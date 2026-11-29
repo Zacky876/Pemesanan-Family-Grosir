@@ -10,11 +10,9 @@
 
 @section('content')
 
-    {{-- Pesan sukses/error ditampilkan otomatis oleh layout --}}
-
     <div class="pos-layout">
 
-        {{-- ================= KIRI: DAFTAR PRODUK ================= --}}
+        {{-- ================= KIRI: DAFTAR PRODUK =================  --}}
         <section class="product-panel">
 
             <div class="panel-head">
@@ -107,7 +105,7 @@
 
                 @if ($products->hasPages())
                     <div class="pagination">
-                        {{ $products->withQueryString()->links('pagination::default') }}
+                        {{ $products->withQueryString()->links() }}
                     </div>
                 @endif
 

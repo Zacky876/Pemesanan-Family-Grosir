@@ -36,8 +36,10 @@ export default defineConfig({
                 'resources/css/user/layout.css',
                 'resources/css/user/user.css',
                 'resources/css/user/transactions.css',
+                'resources/css/user/checkout.css',
                 
                 'resources/js/user/dashboard.js',
+                'resources/js/user/checkout.js',
 
                 'resources/js/login.js',
             ],
