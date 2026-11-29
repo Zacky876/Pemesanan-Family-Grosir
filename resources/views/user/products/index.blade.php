@@ -127,7 +127,7 @@
 
         @if (method_exists($products, 'hasPages') && $products->hasPages())
             <div class="catalog-pagination">
-                {{ $products->withQueryString()->links('pagination::default') }}
+                {{ $products->withQueryString()->links('vendor.pagination.youngmart') }}
             </div>
         @endif
 
