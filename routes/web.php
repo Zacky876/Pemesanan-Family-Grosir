@@ -215,9 +215,6 @@ Route::middleware(['auth', 'role:user'])->group(function () {
             ->name('show');
     });
     Route::middleware(['auth'])->group(function () {
-        Route::get('/user/payment/{transaction}', [PaymentController::class, 'show'])
-            ->name('user.payment.show');
-
         Route::post('/user/payment/{transaction}/proof', [PaymentController::class, 'uploadProof'])
             ->name('user.payment.proof');
     });

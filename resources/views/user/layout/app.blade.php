@@ -68,7 +68,7 @@
             <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a2 2 0 002 1.6h8.1a2 2 0 002-1.5L21 8H6"/></svg>
             Belanja sekarang
         </a>
-        <a href="{{ $link['riwayat'] }}" class="nav-link {{ $aktif('user.orders.*', 'user.payment.*', 'user.payments.*') }}">
+        <a href="{{ $link['riwayat'] }}" class="nav-link {{ $aktif('user.orders.*') }}">
             <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
             Riwayat pembelian
         </a>
