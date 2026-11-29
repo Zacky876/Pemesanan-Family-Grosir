@@ -5,7 +5,10 @@
 @section('page_subtitle', 'Daftar akun pelanggan minimarket.')
 
 @push('styles')
-    @vite('resources/css/admin/customers.css')
+    @vite(
+    'resources/css/admin/customers.css', 
+    'resources/css/pagination.css'
+    )
 @endpush
 
 @section('content')
@@ -112,7 +115,7 @@
 
     @if ($customers->hasPages())
         <div class="customer-pagination">
-            {{ $customers->withQueryString()->links('pagination::default') }}
+            {{ $customers->withQueryString()->links('vendor.pagination.youngmart') }}
         </div>
     @endif
 

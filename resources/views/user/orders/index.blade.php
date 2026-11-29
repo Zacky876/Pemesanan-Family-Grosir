@@ -137,7 +137,7 @@
 
     @if (method_exists($daftar, 'hasPages') && $daftar->hasPages())
         <div class="catalog-pagination">
-            {{ $daftar->withQueryString()->links() }}
+            {{ $daftar->withQueryString()->links('vendor.pagination.youngmart') }}
         </div>
     @endif
 

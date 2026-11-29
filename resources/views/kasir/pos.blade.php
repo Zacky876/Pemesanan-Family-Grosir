@@ -5,7 +5,10 @@
 @section('page_subtitle', 'Selamat datang, ' . auth()->user()->name)
 
 @push('styles')
-    @vite('resources/css/kasir/cashier.css')
+    @vite(
+    'resources/css/kasir/cashier.css', 
+    'resources/css/pagination.css'
+    )
 @endpush
 
 @section('content')
@@ -105,7 +108,7 @@
 
                 @if ($products->hasPages())
                     <div class="pagination">
-                        {{ $products->withQueryString()->links() }}
+                        {{ $products->withQueryString()->links('vendor.pagination.youngmart') }}
                     </div>
                 @endif
 

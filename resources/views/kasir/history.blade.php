@@ -5,7 +5,10 @@
 @section('page_subtitle', 'Transaksi yang sudah Anda proses.')
 
 @push('styles')
-    @vite('resources/css/kasir/transactions.css')
+    @vite(
+    'resources/css/kasir/transactions.css', 
+    'resources/css/pagination.css'
+    )
 @endpush
 
 @section('content')
@@ -104,7 +107,7 @@
 
     @if ($transactions->hasPages())
         <div class="history-pagination">
-            {{ $transactions->withQueryString()->links('pagination::default') }}
+            {{ $transactions->withQueryString()->links('vendor.pagination.youngmart') }}
         </div>
     @endif
 

@@ -7,6 +7,7 @@ export default defineConfig({
             input: [
                 'resources/css/login.css',
                 'resources/css/register.css',
+                'resources/css/pagination.css',
 
                 'resources/css/admin/dashboard.css',
                 'resources/css/admin/layout.css',
