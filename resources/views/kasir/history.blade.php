@@ -5,10 +5,10 @@
 @section('page_subtitle', 'Transaksi yang sudah Anda proses.')
 
 @push('styles')
-    @vite(
-    'resources/css/kasir/transactions.css', 
-    'resources/css/pagination.css'
-    )
+    @vite([
+        'resources/css/kasir/transactions.css',
+        'resources/css/pagination.css'
+    ])
 @endpush
 
 @section('content')

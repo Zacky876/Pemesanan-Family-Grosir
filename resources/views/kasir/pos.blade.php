@@ -5,10 +5,10 @@
 @section('page_subtitle', 'Selamat datang, ' . auth()->user()->name)
 
 @push('styles')
-    @vite(
-    'resources/css/kasir/cashier.css', 
-    'resources/css/pagination.css'
-    )
+    @vite([
+        'resources/css/kasir/cashier.css',
+        'resources/css/pagination.css'
+    ])
 @endpush
 
 @section('content')

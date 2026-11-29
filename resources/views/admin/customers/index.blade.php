@@ -5,10 +5,10 @@
 @section('page_subtitle', 'Daftar akun pelanggan minimarket.')
 
 @push('styles')
-    @vite(
-    'resources/css/admin/customers.css', 
-    'resources/css/pagination.css'
-    )
+    @vite([
+        'resources/css/admin/customers.css',
+        'resources/css/pagination.css'
+    ])
 @endpush
 
 @section('content')

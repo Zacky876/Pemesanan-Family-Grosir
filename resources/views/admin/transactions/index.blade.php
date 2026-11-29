@@ -5,10 +5,10 @@
 @section('page_subtitle', 'Pantau semua transaksi penjualan minimarket.')
 
 @push('styles')
-    @vite(
-    'resources/css/admin/transactions.css', 
-    'resources/css/pagination.css'
-    )
+    @vite([
+        'resources/css/admin/transactions.css',
+        'resources/css/pagination.css'
+    ])
 @endpush
 
 @section('content')
